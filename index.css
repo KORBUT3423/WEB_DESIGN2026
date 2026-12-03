@@ -1,0 +1,357 @@
+/* ===== Базові стилі (MOBILE FIRST: 375px – 730px) ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1c3550;
+  background: #fff;
+}
+
+.page {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  border: 1px solid #c9d1d8;
+}
+
+/* radio-перемикачі приховані візуально, але доступні з клавіатури */
+.filter-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --- Заголовок --- */
+.header h1 {
+  margin: 0 0 16px;
+  font-size: 32px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.amp {
+  color: #e5445c;
+  font-weight: 700;
+}
+
+/* --- Основна сітка сторінки --- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* --- Фільтри (мобільні: 2 колонки кнопок) --- */
+.filters {
+  display: flex;
+  flex-direction: column;
+}
+
+.calories {
+  display: none; /* фільтр калорій лише на десктопі */
+}
+
+.filter-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.filter-buttons label {
+  display: block;
+  padding: 10px 6px;
+  text-align: center;
+  font-size: 16px;
+  background: #ebebf0;
+  border: 1px solid #d5d7de;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.filter-buttons label:hover {
+  background: #d9dde6;
+}
+
+/* активна кнопка фільтра */
+#f-pie:checked ~ .layout label[for="f-pie"],
+#f-roll:checked ~ .layout label[for="f-roll"],
+#f-syrnyky:checked ~ .layout label[for="f-syrnyky"],
+#f-pastry:checked ~ .layout label[for="f-pastry"],
+#f-cake:checked ~ .layout label[for="f-cake"] {
+  background: #1c3550;
+  color: #fff;
+  border-color: #1c3550;
+}
+
+/* фокус з клавіатури */
+.filter-input:focus-visible ~ .layout label {
+  outline: none;
+}
+#f-all:focus-visible ~ .layout label[for="f-all"],
+#f-pie:focus-visible ~ .layout label[for="f-pie"],
+#f-roll:focus-visible ~ .layout label[for="f-roll"],
+#f-syrnyky:focus-visible ~ .layout label[for="f-syrnyky"],
+#f-pastry:focus-visible ~ .layout label[for="f-pastry"],
+#f-cake:focus-visible ~ .layout label[for="f-cake"] {
+  outline: 2px solid #e5445c;
+  outline-offset: 2px;
+}
+
+/* --- ЛОГІКА ФІЛЬТРА: ховаємо картки інших видів --- */
+#f-pie:checked ~ .layout .card:not(.pie),
+#f-roll:checked ~ .layout .card:not(.roll),
+#f-syrnyky:checked ~ .layout .card:not(.syrnyky),
+#f-pastry:checked ~ .layout .card:not(.pastry),
+#f-cake:checked ~ .layout .card:not(.cake) {
+  display: none;
+}
+
+/* --- Галерея (мобільні: 1 колонка, лише фото) --- */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-top {
+  display: block;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.card-title,
+.card-cal {
+  display: none; /* на мобільному лише зображення */
+}
+
+/* --- Футер (мобільний: по центру, стовпчиком) --- */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e4e8;
+  font-size: 14px;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer a {
+  color: #2a6aa8;
+}
+
+/* ===== ПЛАНШЕТ: від 731px до 1200px ===== */
+@media (min-width: 731px) {
+  .page {
+    padding: 20px;
+  }
+
+  .header h1 {
+    font-size: 40px;
+  }
+
+  .filter-buttons {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .filter-buttons label {
+    background: #e0e6e7;
+    padding: 8px 6px;
+    font-size: 15px;
+  }
+
+  /* 3 колонки карток */
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    padding: 8px;
+    background: #f4f4f4;
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+    transition: box-shadow 0.2s;
+  }
+
+  .card:hover {
+    box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  .card img {
+    height: 150px;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  .card-title {
+    display: block;
+    margin: 10px 0 2px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  /* футер планшета: контакти зліва у два рядки, копірайт справа */
+  .footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    text-align: left;
+    border-top: none;
+    margin-top: 12px;
+  }
+
+  .contacts {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ===== ДЕСКТОП: від 1201px ===== */
+@media (min-width: 1201px) {
+  .page {
+    padding: 16px 20px;
+  }
+
+  .header h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+
+  /* дві колонки: галерея + бічний фільтр */
+  .layout {
+    grid-template-columns: 1fr 230px;
+    grid-template-areas: "gallery filters";
+    gap: 12px;
+    align-items: start;
+  }
+
+  .gallery { grid-area: gallery; }
+  .filters { grid-area: filters; }
+
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;       /* картки в ряду однакової висоти */
+    gap: 8px;
+  }
+
+  /* картка: фото ліворуч, назва праворуч, лінія, калорії */
+  .card {
+    padding: 0;
+    justify-content: space-between;
+  }
+
+  .card-top {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;   /* фото вирівняне по верхньому краю */
+    gap: 8px;
+    height: 112px;             /* лінія на одному рівні в усіх картках */
+    padding: 8px;
+  }
+
+  .card img {
+    flex: 0 0 100px;
+    width: 100px;              /* фото завжди однакового розміру */
+    height: 72px;
+    object-fit: cover;
+    border: 1px solid #ccc;
+  }
+
+  .card-title {
+    flex: 1;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .card-cal {
+    display: block;
+    margin: 0;
+    padding: 10px 8px;
+    font-size: 12px;
+    border-top: 1px solid #dcdcdc;
+  }
+
+  /* бічна панель фільтрів */
+  .filters {
+    padding: 12px;
+    background: #f4f4f4;
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+    gap: 12px;
+  }
+
+  .calories {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: none;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .calories legend {
+    width: 100%;
+    padding: 0;
+    text-align: center;
+  }
+
+  .calories input[type="range"] {
+    width: 100%;
+    margin: 12px 0 4px;
+    accent-color: #1c3550;
+  }
+
+  .calories p {
+    margin: 4px 0 0;
+    text-align: left;
+    font-size: 11px;
+  }
+
+  .filter-buttons {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .filter-buttons label {
+    font-size: 12px;
+    padding: 7px 6px;
+  }
+
+  /* футер десктопа: один рядок, мала типографіка */
+  .footer {
+    align-items: center;
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  .contacts {
+    flex-direction: row;
+    gap: 4px;
+  }
+}
